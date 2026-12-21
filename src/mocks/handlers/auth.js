@@ -23,6 +23,21 @@ export const authHandlers = [
         password: body.password ? [] : ['Le mot de passe est obligatoire.'],
       })
     }
+    if (String(body.email).includes('locked')) {
+      return HttpResponse.json(
+        {
+          error: {
+            code: 'ACCOUNT_LOCKED',
+            message: 'Compte temporairement verrouille suite a trop de tentatives.',
+            retry_after: 60,
+          },
+        },
+        {
+          status: 429,
+          headers: { 'Retry-After': '60' },
+        },
+      )
+    }
     if (body.password === 'wrong') {
       return unauthorized('Identifiants invalides.')
     }
@@ -36,6 +51,21 @@ export const authHandlers = [
     const body = await readJson(request)
     if (!body.challenge_id || !body.code) {
       return validationError({ code: ['Le code MFA est obligatoire.'] })
+    }
+    if (body.code === '999999') {
+      return HttpResponse.json(
+        {
+          error: {
+            code: 'TOO_MANY_REQUESTS',
+            message: 'Trop de tentatives MFA echouees.',
+            retry_after: 30,
+          },
+        },
+        {
+          status: 429,
+          headers: { 'Retry-After': '30' },
+        },
+      )
     }
     if (body.code === '000000') {
       return unauthorized('Code MFA invalide.')
