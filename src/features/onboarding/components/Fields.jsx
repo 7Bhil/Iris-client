@@ -95,3 +95,19 @@ export function SelectField({ id, label, required, hint, error, className, place
     </Coque>
   )
 }
+
+export function TextAreaField({ id, label, required, hint, error, className, ...props }) {
+  return (
+    <Coque {...{ id, label, required, hint, error, className }}>
+      {(aria) => (
+        <textarea
+          id={id}
+          rows={4}
+          className={`${base} h-auto min-h-28 py-2.5 leading-relaxed ${error ? invalide : normal}`}
+          {...aria}
+          {...props}
+        />
+      )}
+    </Coque>
+  )
+}

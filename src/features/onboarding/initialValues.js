@@ -12,4 +12,10 @@ export const initialValues = {
   devise: '',
   exerciceDebut: '',
   exerciceFin: '',
+  systeme: '',
+  systemeJustification: '',
+  etabNom: '',
+  etabCode: '',
+  etabAdresse: '',
+  etabTelephone: '',
 }

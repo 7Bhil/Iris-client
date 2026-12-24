@@ -48,3 +48,18 @@ export function validerExercice(valeurs) {
     erreurs.exerciceFin = messages.erreurs.finAvantDebut
   return erreurs
 }
+
+export function validerSysteme(valeurs) {
+  const erreurs = {}
+  if (!['SN', 'SMT'].includes(valeurs.systeme)) erreurs.systeme = messages.erreurs.systeme
+  if (estVide(valeurs.systemeJustification))
+    erreurs.systemeJustification = messages.erreurs.obligatoire
+  return erreurs
+}
+
+export function validerEtablissement(valeurs) {
+  const erreurs = {}
+  if (estVide(valeurs.etabNom)) erreurs.etabNom = messages.erreurs.obligatoire
+  if (estVide(valeurs.etabCode)) erreurs.etabCode = messages.erreurs.obligatoire
+  return erreurs
+}

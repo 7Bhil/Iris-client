@@ -33,3 +33,12 @@ export const PAYS = [
 export const optionsPays = PAYS.map((p) => ({ value: p.code, label: p.label }))
 export const optionsDevises = Object.entries(DEVISES).map(([value, label]) => ({ value, label }))
 export const trouverPays = (code) => PAYS.find((p) => p.code === code)
+
+// Journaux standards du cahier des charges (Module 3), créés avec l’entreprise.
+export const JOURNAUX_PAR_DEFAUT = [
+  { code: 'AC', label: 'Achats' },
+  { code: 'VE', label: 'Ventes' },
+  { code: 'BQ', label: 'Banque' },
+  { code: 'CA', label: 'Caisse' },
+  { code: 'OD', label: 'Opérations diverses' },
+]

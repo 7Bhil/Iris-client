@@ -61,7 +61,7 @@ export const messages = {
     etablissement: {
       label: 'Établissement',
       titre: 'Établissement',
-      description: 'Le ou les lieux d’exercice de l’activité.',
+      description: 'Le siège de l’entreprise. D’autres établissements pourront être ajoutés ensuite.',
     },
     plan: {
       label: 'Plan et journaux',
@@ -110,6 +110,44 @@ export const messages = {
     },
     exerciceDebut: { label: 'Date d’ouverture' },
     exerciceFin: { label: 'Date de clôture' },
+    systeme: { legend: 'Système comptable' },
+    systemeJustification: {
+      label: 'Justification du choix',
+      aide: 'Précisez l’activité et le chiffre d’affaires qui motivent ce choix.',
+    },
+    etabNom: { label: 'Nom de l’établissement' },
+    etabCode: { label: 'Code', aide: 'Un code court pour l’identifier, par exemple COT.' },
+    etabAdresse: { label: 'Adresse' },
+    etabTelephone: { label: 'Téléphone' },
+  },
+
+  referentiel: {
+    libelle: 'Référentiel appliqué',
+    nom: 'SYSCOHADA révisé 2017',
+    explication:
+      'Il définit le plan de comptes et les règles de présentation des états financiers de ce dossier. Rien à renseigner ici : vous pouvez continuer.',
+  },
+  versionReferentiel: (nom) => `Référentiel appliqué : ${nom}.`,
+  systemes: [
+    {
+      value: 'SN',
+      titre: 'Système normal (SN)',
+      description:
+        'Comptabilité complète avec états financiers annuels. C’est le système de référence pour la plupart des entreprises.',
+    },
+    {
+      value: 'SMT',
+      titre: 'Système minimal de trésorerie (SMT)',
+      description:
+        'Comptabilité de trésorerie simplifiée, réservée aux très petites entités selon des seuils de chiffre d’affaires.',
+    },
+  ],
+  siege: 'Siège social',
+  plan: {
+    journauxTitre: 'Journaux créés automatiquement',
+    planTitre: 'Plan de comptes',
+    planTexte:
+      'Le plan de comptes SYSCOHADA est chargé automatiquement à la création de l’entreprise. Vous pourrez ensuite l’adapter.',
   },
 
   deviseHabituelle: (pays, devise) => `Devise habituelle pour ${pays} : ${devise}.`,
@@ -137,6 +175,7 @@ export const messages = {
     ifu: 'L’IFU doit contenir 13 chiffres.',
     telephone: 'Saisissez un numéro de téléphone valide (8 chiffres au minimum).',
     email: 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.com.',
+    systeme: 'Choisissez un système comptable.',
     finAvantDebut: 'La date de clôture doit être postérieure à la date d’ouverture.',
   },
 }
