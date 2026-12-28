@@ -1,7 +1,7 @@
 import { messages } from '../messages'
 
 const base =
-  'h-11 w-full rounded-lg border bg-background px-3 text-base text-foreground sm:text-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2'
+  'h-11 w-full rounded-[0.65rem] border bg-background px-3 text-base text-foreground sm:text-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2'
 const normal = 'border-input focus-visible:border-primary focus-visible:ring-primary/30'
 const invalide = 'border-destructive focus-visible:ring-destructive/30'
 

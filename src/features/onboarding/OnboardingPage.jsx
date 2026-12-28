@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Marque from './components/Marque'
 import Stepper from './components/Stepper'
 import StepLayout from './components/StepLayout'
 import { clearDraft, loadDraft, saveDraft } from './draftStorage'
@@ -143,10 +144,10 @@ export default function OnboardingPage() {
   const EtapeCourante = etape.component
 
   return (
-    <div className="min-h-screen bg-muted/40">
+    <div className="min-h-screen bg-muted">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-14 lg:py-14">
         <aside className="lg:sticky lg:top-14 lg:self-start">
-          <p className="text-lg font-semibold tracking-tight text-primary">Iris</p>
+          <Marque />
           <h1 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl lg:mt-6">{messages.titre}</h1>
           <p className="mt-2 hidden max-w-xs text-sm text-muted-foreground lg:block">{messages.introduction}</p>
           <div className="mt-5 lg:mt-8">
@@ -154,7 +155,7 @@ export default function OnboardingPage() {
           </div>
         </aside>
 
-        <main className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-8 lg:p-10">
+        <main className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-lg shadow-foreground/10 sm:p-8 lg:p-10">
           {status === 'loading' && <Chargement />}
           {status === 'error' && <ErreurChargement onRetry={charger} onReset={repartir} />}
           {status === 'ready' && (
