@@ -13,12 +13,14 @@ import {
   getSession,
   isAccessTokenExpired,
   clearSession,
+  updateSessionUser,
 } from './session.js'
 
 import {
   login as apiLogin,
   logout as apiLogout,
   refresh as apiRefresh,
+  updateProfile as apiUpdateProfile,
 } from './authApi.js'
 
 export const AuthContext = createContext(null)
@@ -61,17 +63,14 @@ export function AuthProvider({ children }) {
         return newSession
       } catch (error) {
         if (error.status === 401 || error.status === 403) {
-          // Le refresh token est invalide ou expiré.
           clearSession()
           setSession(null)
           setUser(null)
           setStatus('unauthenticated')
         } else if (!error.status) {
-          // Erreur réseau : conserver la session locale.
           setStatus('offline')
         }
 
-        // Les erreurs serveur temporaires ne suppriment pas la session.
         throw error
       } finally {
         refreshPromiseRef.current = null
@@ -107,7 +106,6 @@ export function AuthProvider({ children }) {
       return
     }
 
-    // Un token expiré ne permet pas l'accès hors ligne.
     if (browserOffline) {
       setStatus('offline')
       return
@@ -195,7 +193,7 @@ export function AuthProvider({ children }) {
     return () => clearTimeout(timer)
   }, [session, status, refreshSession])
 
-  // Bloquer automatiquement l'accès dès l'expiration du token.
+  // Blocage de l'accès à l'expiration du token.
   useEffect(() => {
     if (!session?.expiresAt) {
       return
@@ -208,7 +206,10 @@ export function AuthProvider({ children }) {
 
     const timer = setTimeout(() => {
       setStatus((currentStatus) => {
-        if (currentStatus === 'authenticated' || currentStatus === 'offline') {
+        if (
+          currentStatus === 'authenticated' ||
+          currentStatus === 'offline'
+        ) {
           return 'unauthenticated'
         }
 
@@ -245,6 +246,90 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
+  // Modification du profil et du mot de passe.
+  const updateProfile = useCallback(async (profile) => {
+    const currentSession = getSession()
+
+    if (!currentSession?.accessToken) {
+      clearSession()
+      setSession(null)
+      setUser(null)
+      setStatus('unauthenticated')
+
+      throw new Error(
+        'Votre session a expiré. Veuillez vous reconnecter.',
+      )
+    }
+
+    // Vérifier et renouveler la session si nécessaire.
+    if (isAccessTokenExpired(currentSession)) {
+      try {
+        await refreshSession()
+      } catch (error) {
+        if (error.status === 401 || error.status === 403) {
+          throw new Error(
+            'Votre session a expiré. Veuillez vous reconnecter.',
+          )
+        }
+
+        throw error
+      }
+    }
+
+    const activeSession = getSession()
+
+    if (!activeSession?.accessToken) {
+      throw new Error(
+        'Votre session a expiré. Veuillez vous reconnecter.',
+      )
+    }
+
+    try {
+      const response = await apiUpdateProfile(
+        activeSession.accessToken,
+        profile,
+      )
+
+      const updatedUser = response?.data ?? response
+
+      if (!updatedUser || typeof updatedUser !== 'object') {
+        throw new Error('Réponse invalide du serveur.')
+      }
+
+      // Exclure les éventuels champs sensibles de la session.
+      const {
+        currentPassword,
+        newPassword,
+        confirmPassword,
+        current_password,
+        new_password,
+        password,
+        password_confirmation,
+        ...safeUser
+      } = updatedUser
+
+      const updatedSession = updateSessionUser(safeUser)
+
+      setSession(updatedSession)
+      setUser(updatedSession.user)
+
+      return updatedSession.user
+    } catch (error) {
+      if (error.status === 401 || error.status === 403) {
+        clearSession()
+        setSession(null)
+        setUser(null)
+        setStatus('unauthenticated')
+
+        throw new Error(
+          'Votre session a expiré ou vous n’êtes plus autorisé. Veuillez vous reconnecter.',
+        )
+      }
+
+      throw error
+    }
+  }, [refreshSession])
+
   // Déconnexion.
   const signOut = useCallback(async () => {
     const currentSession = getSession()
@@ -279,6 +364,7 @@ export function AuthProvider({ children }) {
     signIn,
     signOut,
     refreshSession,
+    updateProfile,
   }
 
   return (

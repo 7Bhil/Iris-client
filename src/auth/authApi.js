@@ -53,14 +53,20 @@ async function request(path, { method = 'GET', body, accessToken } = {}) {
   try {
     result = await response.json()
   } catch {
-    // Certaines réponses HTTP peuvent ne pas contenir de JSON.
+    // La réponse ne contient pas nécessairement du JSON.
   }
 
   if (!response.ok) {
     const message =
-      result?.message || 'Une erreur est survenue lors de la requête.'
+      result?.error?.message ||
+      result?.message ||
+      'Une erreur est survenue lors de la requête.'
 
-    throw new AuthApiError(message, response.status, result)
+    const details = result?.error?.details
+      ? { errors: result.error.details }
+      : result
+
+    throw new AuthApiError(message, response.status, details)
   }
 
   return result
@@ -85,6 +91,27 @@ export function login(credentials) {
 export function getCurrentUser(accessToken) {
   return request('/auth/me', {
     accessToken,
+  })
+}
+
+/**
+ * Modification du profil et du mot de passe.
+ */
+export function updateProfile(accessToken, profile) {
+  const body = {
+    name: profile.name,
+    email: profile.email,
+  }
+
+  if (profile.currentPassword && profile.newPassword) {
+    body.current_password = profile.currentPassword
+    body.new_password = profile.newPassword
+  }
+
+  return request('/auth/me', {
+    method: 'PATCH',
+    accessToken,
+    body,
   })
 }
 
