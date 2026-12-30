@@ -1,0 +1,51 @@
+.balance-preview-toolbar {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px max(16px, calc((100% - 1280px) / 2));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.balance-preview-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.balance-preview-toolbar button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid hsl(var(--background) / 25%);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+.balance-preview-toolbar button:hover,
+.balance-preview-toolbar button.is-selected {
+  border-color: hsl(var(--background));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.balance-preview-toolbar button:focus-visible {
+  outline: 3px solid hsl(222 47% 20%);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .balance-preview-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
