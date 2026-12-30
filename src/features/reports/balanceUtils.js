@@ -69,4 +69,3 @@ export function formatDecimal(value, currency, locale = 'fr-FR') {
 
   return `${decimal.sign < 0n ? '-' : ''}${integer}${fraction ? `${decimalSeparator}${fraction}` : ''}`
 }
-
