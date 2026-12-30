@@ -8,6 +8,8 @@ import App from './App.jsx'
 import { startMocks } from './mocks/enableMocks.js'
 import { AuthProvider } from './auth/AuthContext.jsx'
 
+import './i18n'
+
 async function bootstrap() {
   await startMocks()
 

@@ -1,0 +1,67 @@
+const fr = {
+  translation: {
+    settings: {
+      title: 'Paramètres utilisateur',
+      subtitle: 'Gérez votre profil, vos préférences et la sécurité de votre compte.',
+      configuration: 'CONFIGURATION DU COMPTE',
+      profile: 'Profil utilisateur',
+      profileDescription: 'Gérez vos informations personnelles et professionnelles.',
+      password: 'Mot de passe',
+      passwordDescription: 'Modifiez votre mot de passe pour sécuriser votre compte.',
+      language: 'Langue',
+      languageDescription: "Choisissez la langue d'affichage de votre application.",
+      appearance: 'Apparence',
+      appearanceDescription: 'Personnalisez le thème de votre espace de travail.',
+      mfa: 'Authentification à deux facteurs',
+      mfaDescription: 'Renforcez la sécurité de votre compte avec la MFA.',
+      back: 'Retour aux paramètres',
+      save: 'Enregistrer',
+    },
+    language: {
+      title: "Langue de l'application",
+      description: 'Sélectionnez la langue dans laquelle vous souhaitez utiliser IRIS.',
+      french: 'Français',
+      english: 'Anglais',
+      saved: 'Votre préférence linguistique a été enregistrée.',
+    },
+
+  theme: {
+    title: 'Thème de l’application',
+    description: 'Choisissez l’apparence de votre espace de travail.',
+    light: 'Clair',
+    lightDescription: 'Utiliser le thème clair.',
+    dark: 'Sombre',
+    darkDescription: 'Utiliser le thème sombre.',
+    system: 'Système',
+    systemDescription: 'Suivre les préférences de votre appareil.',
+    saved: 'Votre préférence de thème a été enregistrée.',
+    },
+
+    mfa: {
+  title: 'Authentification à deux facteurs',
+  description: 'Ajoutez une couche de sécurité supplémentaire à votre compte IRIS.',
+  enabled: 'Double authentification activée',
+  disabled: 'Double authentification désactivée',
+  enabledDescription: 'Votre compte bénéficie d’une protection supplémentaire.',
+  disabledDescription: 'Votre compte utilise uniquement votre mot de passe pour se connecter.',
+  adminRequired: 'La double authentification est obligatoire pour les administrateurs. Elle ne peut pas être désactivée.',
+  activate: 'Activer la double authentification',
+  deactivate: 'Désactiver la double authentification',
+  verificationTitle: 'Vérification de sécurité',
+  verificationDescription: 'Saisissez le code à six chiffres pour continuer.',
+  codeLabel: 'Code de vérification',
+  demoCode: 'Mode démonstration : utilisez le code 123456 pour tester.',
+  invalidCode: 'Veuillez saisir un code valide de six chiffres.',
+  incorrectCode: 'Le code saisi est incorrect.',
+  activated: 'La double authentification a été activée.',
+  deactivated: 'La double authentification a été désactivée.',
+  operationError: 'Une erreur est survenue. Veuillez réessayer.',
+  verifying: 'Vérification en cours...',
+  confirm: 'Confirmer',
+  cancel: 'Annuler',
+},
+  },
+}
+
+
+export default fr

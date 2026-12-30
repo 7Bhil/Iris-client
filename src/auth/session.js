@@ -109,3 +109,28 @@ export function clearSession(storage) {
 
   target.removeItem(SESSION_STORAGE_KEY)
 }
+
+
+/**
+ * Met à jour les informations utilisateur dans la session.
+ * Les tokens et la date d'expiration restent inchangés.
+ */
+export function updateSessionUser(user, storage) {
+  const currentSession = getSession(storage)
+
+  if (!currentSession) {
+    throw new Error('Aucune session active.')
+  }
+
+  const updatedSession = {
+    ...currentSession,
+    user: {
+      ...currentSession.user,
+      ...user,
+    },
+  }
+
+  saveSession(updatedSession, storage)
+
+  return updatedSession
+}
