@@ -1,0 +1,561 @@
+.balance-page {
+  --balance-accent: 222 47% 20%;
+
+  min-height: 100vh;
+  padding: 28px 20px 48px;
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+
+.balance-content {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+}
+
+.balance-heading,
+.balance-export-actions,
+.balance-tabs,
+.balance-notice {
+  display: flex;
+  align-items: center;
+}
+
+.balance-heading {
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.balance-breadcrumb {
+  margin: 0 0 8px;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+}
+
+.balance-breadcrumb span {
+  padding: 0 5px;
+}
+
+.balance-heading h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.balance-export-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.balance-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.balance-button:focus-visible,
+.balance-tab:focus-visible,
+.balance-account-link:focus-visible {
+  outline: 3px solid hsl(var(--balance-accent) / 35%);
+  outline-offset: 2px;
+}
+
+.balance-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.balance-button-secondary {
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.balance-button-secondary:hover:not(:disabled) {
+  background: hsl(var(--muted));
+}
+
+.balance-button-primary {
+  background: hsl(var(--balance-accent));
+  color: hsl(var(--primary-foreground));
+}
+
+.balance-button-primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.balance-button-dark {
+  align-self: end;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+.balance-button-danger {
+  flex: 0 0 auto;
+  background: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+}
+
+.balance-tabs {
+  gap: 8px;
+  min-height: 48px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.balance-tab {
+  position: relative;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.balance-tab:hover,
+.balance-tab.is-active {
+  color: hsl(var(--balance-accent));
+}
+
+.balance-tab.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: hsl(var(--balance-accent));
+  content: '';
+}
+
+.balance-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--card));
+}
+
+.balance-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.balance-field input,
+.balance-field select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 7px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font: inherit;
+  font-size: 13px;
+}
+
+.balance-field input:focus-visible,
+.balance-field select:focus-visible {
+  outline: 3px solid hsl(var(--balance-accent) / 25%);
+  border-color: hsl(var(--balance-accent));
+}
+
+.balance-validation-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: hsl(var(--destructive));
+  font-size: 13px;
+}
+
+.balance-notice {
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid;
+  border-radius: 10px;
+}
+
+.balance-notice-icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.balance-notice > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.balance-notice h2,
+.balance-state h2,
+.balance-empty h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.balance-notice p,
+.balance-state p,
+.balance-empty p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.balance-notice.is-success {
+  border-color: hsl(var(--success) / 35%);
+  background: hsl(var(--success) / 8%);
+  color: hsl(var(--success));
+}
+
+.balance-notice.is-error {
+  border-color: hsl(var(--destructive) / 45%);
+  background: hsl(var(--destructive) / 7%);
+  color: hsl(var(--destructive));
+}
+
+.balance-notice.is-neutral {
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.balance-notice-unavailable {
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+.balance-table-scroll {
+  overflow: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--card));
+}
+
+.balance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.balance-table caption {
+  padding: 13px 16px;
+  color: hsl(var(--foreground));
+  font-weight: 700;
+  text-align: left;
+}
+
+.balance-table thead {
+  background: hsl(var(--balance-accent) / 7%);
+  color: hsl(var(--balance-accent));
+}
+
+.balance-table th,
+.balance-table td {
+  padding: 11px 14px;
+  border-top: 1px solid hsl(var(--border) / 65%);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.balance-table thead th {
+  border-top: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.balance-table .balance-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-account {
+  color: hsl(var(--balance-accent));
+  font-weight: 700;
+}
+
+.balance-account-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.balance-account-link:hover {
+  text-decoration: underline;
+}
+
+.balance-table tbody tr:hover {
+  background: hsl(var(--muted) / 55%);
+}
+
+.balance-table tfoot {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  font-weight: 700;
+}
+
+.balance-table tfoot th,
+.balance-table tfoot td {
+  border-top: 0;
+}
+
+.balance-footnote {
+  margin: 10px 2px 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+.balance-empty,
+.balance-state {
+  display: flex;
+  min-height: 180px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--card));
+  text-align: center;
+}
+
+.balance-empty p,
+.balance-state p {
+  color: hsl(var(--muted-foreground));
+}
+
+.balance-state-error {
+  border-color: hsl(var(--destructive) / 35%);
+}
+
+.balance-skeleton {
+  padding: 18px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--card));
+}
+
+.balance-skeleton > p {
+  margin: 0 0 14px;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+}
+
+.balance-skeleton-row {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.balance-skeleton-row span {
+  height: 13px;
+  border-radius: 5px;
+  background: hsl(var(--muted));
+  animation: balance-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes balance-pulse {
+  50% { opacity: 0.45; }
+}
+
+@media (max-width: 900px) {
+  .balance-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .balance-button-dark {
+    align-self: end;
+  }
+
+  .balance-table-scroll {
+    overflow-x: auto;
+  }
+
+  .balance-table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 600px) {
+  .balance-page {
+    padding: 20px 12px 32px;
+  }
+
+  .balance-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .balance-export-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .balance-export-actions .balance-button {
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  .balance-tabs {
+    gap: 0;
+  }
+
+  .balance-tab {
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+
+  .balance-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .balance-field-search,
+  .balance-validation-error {
+    grid-column: 1 / -1;
+  }
+
+  .balance-button-dark {
+    width: 100%;
+  }
+
+  .balance-notice {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .balance-notice > div {
+    flex-basis: calc(100% - 40px);
+  }
+
+  .balance-button-danger,
+  .balance-notice-unavailable {
+    margin-left: 36px;
+  }
+
+  .balance-table {
+    min-width: 0;
+  }
+
+  .balance-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .balance-table,
+  .balance-table tbody,
+  .balance-table tfoot,
+  .balance-table tr,
+  .balance-table th,
+  .balance-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .balance-table tbody tr {
+    padding: 8px 14px;
+    border-top: 1px solid hsl(var(--border));
+  }
+
+  .balance-table tbody th,
+  .balance-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 6px 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .balance-table tbody th {
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+
+  .balance-table tbody td::before {
+    color: hsl(var(--muted-foreground));
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .balance-table tbody td.balance-number {
+    text-align: right;
+  }
+
+  .balance-table tfoot tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    padding: 10px 14px;
+  }
+
+  .balance-table tfoot th {
+    grid-column: 1 / -1;
+  }
+
+  .balance-table tfoot th,
+  .balance-table tfoot td {
+    padding: 6px 0;
+    white-space: normal;
+  }
+
+  .balance-table tfoot td::before {
+    color: hsl(var(--background) / 75%);
+    content: attr(data-label);
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balance-skeleton-row span {
+    animation: none;
+  }
+
+  .balance-button {
+    transition: none;
+  }
+}

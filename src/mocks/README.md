@@ -1,30 +1,22 @@
-# Mocks API (MSW)
+# API simulée (MSW)
 
-Les mocks simulent l'API Iris decrite dans `server/docs/api/openapi.yaml`. Ils sont destines au developpement frontend et ne remplacent pas les tests.
+Les réponses simulées reproduisent l’API Iris décrite dans `server/docs/api/openapi.yaml`. Elles sont destinées au développement de l’interface et ne remplacent pas les tests.
 
 ## Activation
 
-Definir la variable d'environnement :
+Définir la variable d’environnement :
 
 ```bash
 VITE_USE_MOCKS=true
 ```
 
-Puis appeler `startMocks()` avant le rendu React, par exemple dans `src/main.jsx` :
+En développement, `src/main.jsx` démarre automatiquement les réponses simulées lorsque cette variable vaut `true`.
 
-```js
-import { startMocks } from './mocks/enableMocks'
+Sans `VITE_USE_MOCKS=true`, les requêtes partent vers l’API réelle.
 
-startMocks().then(() => {
-  // createRoot(...).render(...)
-})
-```
+## Préfixe de l’API
 
-Sans `VITE_USE_MOCKS=true`, `startMocks()` ne fait rien et les requetes partent vers l'API reelle.
-
-## Prefixe API
-
-Par defaut, les handlers interceptent `*/api/v1/*`. Pour changer le prefixe :
+Par défaut, les gestionnaires interceptent `*/api/v1/*`. Pour changer le préfixe :
 
 ```bash
 VITE_MOCKS_API_PREFIX=/api/v1
@@ -32,9 +24,9 @@ VITE_MOCKS_API_PREFIX=/api/v1
 
 ## Organisation
 
-- `handlers/` : un fichier de handlers MSW par domaine fonctionnel.
-- `fixtures/` : donnees de demonstration par domaine.
-- `lib/response.js` : helpers de reponse (succes, liste paginee, erreurs normalisees).
+- `handlers/` : un fichier de gestionnaires MSW par domaine fonctionnel.
+- `fixtures/` : données de démonstration par domaine.
+- `lib/response.js` : fonctions de réponse (succès, liste paginée, erreurs normalisées).
 - `browser.js` : configuration du service worker MSW.
 
-Chaque developpeur modifie uniquement les handlers et fixtures de son domaine pour limiter les conflits de fusion.
+Chaque personne modifie uniquement les gestionnaires et les données de son domaine afin de limiter les conflits lors des fusions.
