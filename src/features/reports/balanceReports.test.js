@@ -24,7 +24,7 @@ function renderReport(props) {
   return renderToStaticMarkup(React.createElement(BalanceReports, props))
 }
 
-test('nominal balance shows the totals, currency and requested columns', () => {
+test('la balance normale affiche les totaux, la devise et les colonnes attendues', () => {
   const html = renderReport({
     currency: 'XOF',
     reports: {
@@ -55,7 +55,7 @@ test('nominal balance shows the totals, currency and requested columns', () => {
   assert.match(html, /Écritures comptabilisées uniquement/)
 })
 
-test('unbalanced totals show the explicit difference and entry action', () => {
+test('un déséquilibre affiche l’écart exact et l’action vers les écritures', () => {
   const html = renderReport({
     reports: {
       general: {
@@ -70,7 +70,7 @@ test('unbalanced totals show the explicit difference and entry action', () => {
   assert.match(html, /Voir les écritures concernées/)
 })
 
-test('loading, empty and error states have distinct messages', () => {
+test('les états de chargement, vide et erreur affichent des messages distincts', () => {
   const loading = renderReport({ status: 'loading' })
   const empty = renderReport({ status: 'success' })
   const error = renderReport({ status: 'error', error: 'Service indisponible' })

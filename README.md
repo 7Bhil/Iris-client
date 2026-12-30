@@ -1,6 +1,6 @@
 # Iris-client
 
-Interface frontend React/Vite de l’application de comptabilité Iris.
+Interface cliente de l’application de comptabilité Iris, développée avec React et Vite.
 
 ## Prérequis
 
@@ -16,11 +16,11 @@ npm install
 ## Commandes
 
 ```bash
-npm run dev       # serveur de développement
-npm run build     # build de production
-npm run preview   # prévisualiser le build
-npm run lint      # vérifier le code
-npm test          # exécuter les tests
+npm run dev       # démarrer le serveur de développement
+npm run build     # compiler l’application pour la production
+npm run preview   # prévisualiser la compilation de production
+npm run lint      # vérifier la qualité du code
+npm test          # exécuter les tests automatisés
 ```
 
 ## Prévisualiser la balance comptable
@@ -31,12 +31,12 @@ Depuis le serveur de développement :
 http://localhost:5173/balance-preview.html
 ```
 
-Cette page présente les états nominal, déséquilibré, chargement, vide et erreur à partir de données fictives.
+Cette page présente les états normal, déséquilibré, en chargement, vide et en erreur à partir de données fictives.
 
 ## Structure principale
 
 - `src/main.jsx` : démarrage React
-- `src/App.jsx` : écran principal actuellement fourni par le scaffold
+- `src/App.jsx` : écran principal actuellement fourni par la structure initiale
 - `src/features/` : écrans et logique regroupés par fonctionnalité métier
 - `src/mocks/` : données et API simulées avec MSW
 - `public/` : fichiers servis directement par Vite
@@ -64,8 +64,8 @@ La base visuelle utilise Tailwind CSS et des variables CSS centralisées dans `s
 
 Pour les nouvelles interfaces, privilégier :
 
-- les tokens Tailwind plutôt que des couleurs fixes ;
+- les couleurs définies dans le système de conception plutôt que des couleurs fixes ;
 - les composants spécifiques sous `src/features/<domaine>/` ;
 - les états chargement, erreur, vide, succès et désactivé ;
-- les états `hover`, `focus-visible` et l’affichage mobile ;
+- les états de survol (`hover`), de mise au point clavier (`focus-visible`) et l’affichage mobile ;
 - le thème sombre via les classes `.dark`.
